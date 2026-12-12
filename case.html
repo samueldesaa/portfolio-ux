@@ -80,10 +80,15 @@ function render(){
     <a href="#${next.id}"><div><small>Próximo</small><b>${next.title}</b></div><span class="ibtn">${ic('a-r')}</span></a>
   </div>`;
   fixFit();
+  fitTitle();
   mountShots(document.getElementById('shots'),c.shots);
   scrollTo(0,0);
   if(window.Motion)Motion.scan();
 }
+// título do case: se uma palavra não cabe na coluna (ex.: PERSONALIZADOS), a fonte diminui até caber
+function fitTitle(){const h=document.querySelector('.cs-hero h1');if(!h)return;h.style.fontSize='';h.style.overflowWrap='normal';h.style.wordBreak='normal';
+  let f=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth+1&&f>22){f-=2;h.style.fontSize=f+'px'}}
+addEventListener('resize',()=>{clearTimeout(window.__ft);window.__ft=setTimeout(fitTitle,120)});
 // ampliar fotos do processo
 const lb=document.getElementById('lb');
 function openLb(src,cap){lb.querySelector('img').src=src;lb.querySelector('figcaption').textContent=cap;lb.hidden=false;requestAnimationFrame(()=>lb.classList.add('on'));lb.querySelector('.lbx').focus()}
