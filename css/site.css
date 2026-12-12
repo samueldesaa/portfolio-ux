@@ -778,3 +778,16 @@ html.hc .fnav a{color:var(--ink);text-decoration:underline}
 @media (max-width:760px){footer{flex-direction:column;text-align:center}.fnav{border-radius:22px}}
 footer{padding-bottom:110px}
 @media (max-width:760px){footer{padding-bottom:120px}.fnav a{padding:9px 12px}}
+
+/* estilos invertidos: cápsula clay no menu do topo, links simples no rodapé */
+.top nav{gap:4px;padding:6px;border-radius:999px;box-shadow:var(--inset)}
+.top nav a{font:600 13px var(--fb);color:var(--muted);padding:9px 16px;border-radius:999px;transition:color .25s,background .25s,box-shadow .25s,translate .25s}
+.top nav a:hover,.top nav a:focus-visible{color:var(--ink);background:var(--surf,#F4F4F3);translate:0 -1px;box-shadow:0 6px 14px -6px rgba(24,24,27,.25),inset 0 1px 1px #fff}
+html.theme-dark .top nav a:hover,html.theme-dark .top nav a:focus-visible{background:rgba(255,255,255,.08);box-shadow:0 6px 14px -6px rgba(0,0,0,.6),inset 0 1px 1px rgba(255,255,255,.1)}
+html.hc .top nav{box-shadow:0 0 0 2px var(--ink)}
+html.hc .top nav a{color:var(--ink);text-decoration:underline}
+.fnav{gap:30px;padding:0;border-radius:0;box-shadow:none}
+.fnav a,.fnav a:hover,.fnav a:focus-visible{font:400 14px var(--fb);padding:0;background:none;box-shadow:none;translate:none;border-radius:0}
+.fnav a:hover,.fnav a:focus-visible{color:var(--ink)}
+html.hc .fnav{box-shadow:none}
+@media (max-width:760px){.fnav{gap:14px 22px}}
