@@ -753,3 +753,13 @@ html.hc .ev .yr::before{display:none}
 .tabs.has-pill button{position:relative;z-index:1;transition:color .3s}
 .tabs.has-pill button.on{background:transparent!important;box-shadow:none}
 html.hc .tabs .tabs-pill{background:var(--acc);box-shadow:none}
+
+/* datas da trajetória um pouco mais translúcidas */
+.ev .yr{opacity:.8}
+html.hc .ev .yr{opacity:1}
+/* realce leve no título da seção quando o menu leva até ela */
+@keyframes mArrive{0%{opacity:.35;translate:0 14px}100%{opacity:1;translate:0 0}}
+.marrive{animation:mArrive .7s cubic-bezier(.2,.8,.2,1) both}
+.code .n{color:#86efac}
+.code{width:300px}
+@media (max-width:600px){.code{width:250px}}

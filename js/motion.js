@@ -168,3 +168,36 @@
   window.Motion={scan:r=>{const c=r||document.getElementById('case');if(c)caseP(c);interactions(c||document)},count,reduce,soft,full:!calm};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
+
+/* rolagem suave e leve para os links internos do menu (#sobre, #cases, ...) */
+(()=>{
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; // easeInOutCubic
+  let raf=0;
+  function glide(target,push){
+    const el=target==='#topo'||target==='#'?document.body:document.querySelector(target);if(!el)return false;
+    const y0=scrollY,y1=Math.max(0,Math.min(el===document.body?0:el.getBoundingClientRect().top+scrollY-24,document.documentElement.scrollHeight-innerHeight));
+    const d=y1-y0,dur=Math.min(1100,Math.max(550,Math.abs(d)*.45));let t0=0;
+    cancelAnimationFrame(raf);document.documentElement.style.scrollBehavior='auto';
+    const step=ts=>{if(!t0)t0=ts;const p=Math.min(1,(ts-t0)/dur);scrollTo(0,y0+d*ease(p));
+      if(p<1)raf=requestAnimationFrame(step);else{document.documentElement.style.scrollBehavior='';arrive(el)}};
+    raf=requestAnimationFrame(step);
+    if(push)history.pushState(null,'',target==='#topo'?location.pathname:target);
+    return true;
+  }
+  function arrive(el){ // leve realce no título da seção ao chegar
+    const h=el.querySelector&&el.querySelector('.sec-h, h2');if(!h)return;
+    h.classList.remove('marrive');void h.offsetWidth;h.classList.add('marrive');
+  }
+  // cancela se a pessoa rolar por conta própria
+  ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{if(raf){cancelAnimationFrame(raf);raf=0;document.documentElement.style.scrollBehavior=''}},{passive:true}));
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    const u=new URL(a.getAttribute('href'),location.href);
+    if(u.pathname!==location.pathname||!u.hash)return;
+    if(glide(u.hash,true))e.preventDefault();
+  });
+  // chegando de outra página com #secao: desliza a partir do topo
+  if(location.hash&&location.hash.length>1&&document.querySelector('.top')){
+    addEventListener('load',()=>{const h=location.hash;if(!document.querySelector(h))return;scrollTo(0,0);setTimeout(()=>glide(h,false),120)},{once:true});
+  }
+})();

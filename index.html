@@ -9,7 +9,7 @@
 <title>Samuel de Sá · Portfólio UX/UI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=15">
+<link rel="stylesheet" href="css/site.css?v=16">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -44,9 +44,14 @@
       <div class="code">
         <div class="h"><span>&lt;/&gt; samuel.js</span><b></b></div>
         <span class="k">const</span> samuel = {<br>
+        &nbsp; idade: <span class="n">21</span>,<br>
         &nbsp; foco: <span class="s">"UX/UI"</span>,<br>
-        &nbsp; base: [<span class="s">"IoT"</span>, <span class="s">"Robótica"</span>],<br>
-        &nbsp; stack: [<span class="s">"React"</span>, <span class="s">"TS"</span>, <span class="s">"C++"</span>],<br>
+        &nbsp; base: [<span class="s">"IoT"</span>, <span class="s">"Robótica"</span>,<br>
+        &nbsp;&nbsp;&nbsp; <span class="s">"Sistemas de Informação"</span>,<br>
+        &nbsp;&nbsp;&nbsp; <span class="s">"Sistemas Embarcados"</span>,<br>
+        &nbsp;&nbsp;&nbsp; <span class="s">"Front-end"</span>],<br>
+        &nbsp; stack: [<span class="s">"React"</span>, <span class="s">"TS"</span>,<br>
+        &nbsp;&nbsp;&nbsp; <span class="s">"C++"</span>, <span class="s">"Python"</span>],<br>
         &nbsp; cidade: <span class="s">"São Luís · MA"</span><br>};
       </div>
     </div>
@@ -196,7 +201,7 @@ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.case-card').forEach(c=>c.classList.toggle('hide',b.dataset.f!=='all'&&!c.dataset.cat.includes(b.dataset.f)));
 });
 </script>
-<script src="js/motion.js?v=6"></script>
+<script src="js/motion.js?v=7"></script>
 <script src="js/a11y.js?v=7"></script>
 </body>
 </html>
