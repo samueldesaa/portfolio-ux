@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case · Samuel de Sá</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=12">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="a-r" viewBox="0 0 24 24"><path d="M4.5 12h14.5M13 5.5 19.5 12 13 18.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="a-l" viewBox="0 0 24 24"><path d="M19.5 12H5M11 5.5 4.5 12 11 18.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5"/></g></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+  <symbol id="a-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="wrap">
+  <header class="top">
+    <a class="mono" href="index.html">Samuel de Sá</a>
+    <nav><a href="index.html">Início</a><a href="index.html#cases">Cases</a><a href="index.html#sobre">Sobre</a><a href="index.html#trajetoria">Trajetória</a><a href="index.html#contato">Contato</a></nav>
+    <div class="tag"><a class="back" href="index.html#cases"><svg class="ar"><use href="#a-l"/></svg>Voltar aos cases</a></div>
+  </header>
+  <main id="case"></main>
+  <div class="lb" id="lb" hidden><figure><img alt=""><figcaption></figcaption></figure><button class="ibtn light lbx" aria-label="Fechar"><svg class="ar"><use href="#i-x"/></svg></button></div>
+  <footer><span>© 2026 Samuel Chaves de Sá</span><span>São Luís · Maranhão</span></footer>
+</div>
+<script src="js/cases.js?v=6"></script>
+<script src="js/shots.js?v=5"></script>
+<script>
+const ic=n=>`<svg class="ar"><use href="#${n}"/></svg>`;
+const I=n=>`img/icons/${n}.png`;
+const head=(icon,num,title)=>`<div class="sec-h"><img src="${I(icon)}" alt=""><div><span>${num}</span><h2>${title}</h2></div></div>`;
+const list=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+function render(){
+  const id=location.hash.slice(1)||CASES[0].id;
+  const i=Math.max(0,CASES.findIndex(c=>c.id===id)), c=CASES[i];
+  const prev=CASES[(i+CASES.length-1)%CASES.length], next=CASES[(i+1)%CASES.length];
+  document.title=`${c.title} · Samuel de Sá`;
+  const meta=c.meta.map(([k,v])=>[k,v.replace(/<\/a>/,` ${ic('a-ur')}</a>`)]);
+  const [prob,...ask]=c.problem;
+  document.getElementById('case').innerHTML=`
+  <div class="cs-hero">
+    <div>
+      <div class="big">${c.n}</div>
+      <div class="eyebrow acc" style="margin-top:18px">Case de UX/UI · ${c.tags.join(' · ')}</div>
+      <h1>${c.title}</h1>
+      <p>${c.lede}</p>
+    </div>
+    <div class="cs-cover fit" style="--src:url(${c.cover})"><img src="${c.cover}" alt="${c.title}"></div>
+  </div>
+  <div class="cs-meta">${meta.map(([k,v])=>`<div><small>${k}</small>${v}</div>`).join('')}</div>
+
+  <div class="sec">${head('compass','01 · 02','Contexto e problema')}
+    <div class="duo"><div class="box"><small>Contexto</small><p>${c.context}</p></div>
+    <div class="box"><small>Problema</small><p>${prob}</p>${ask.map(p=>`<p>${p}</p>`).join('')}</div></div></div>
+
+  <div class="sec">${head('busts_in_silhouette','03','Usuários')}
+    <div class="ucards">${c.users.map(([t,d])=>`<div class="box"><div class="av"><img src="${I('busts_in_silhouette')}" alt=""></div><div><b>${t}</b><p>${d}</p></div></div>`).join('')}</div></div>
+
+  <div class="sec">${head('magnifying_glass_tilted_left','04 · 05','Pesquisa e descobertas')}
+    <div class="duo"><div class="box"><small>O que foi feito</small>${list(c.study)}</div>
+    <div class="box"><small>O que se aprendeu</small>${list(c.research)}</div></div></div>
+
+  <div class="sec">${head('hammer_and_wrench','06','Processo')}
+    <div class="box proc-box"><ol class="ptrack" style="--n:${c.process.length}">${c.process.map(([t,d,im],k)=>`<li><span class="pn">${String(k+1).padStart(2,'0')}</span><b>${t}</b><p>${d}</p>${im?`<button class="pth" data-src="${im}" data-cap="${t}" aria-label="Ampliar imagem: ${t}"><img src="${im}" alt="${t}"><span class="zm">${ic('i-zoom')}</span></button>`:''}</li>`).join('')}</ol></div></div>
+
+  <div class="sec">${head('sparkles','07','Solução')}<div id="shots"></div></div>
+
+  <div class="sec">${head('light_bulb','08','Decisões de design')}
+    <div class="dcards">${c.decisions.map(([t,d],k)=>`<div class="box"><span class="num">${k+1}</span><b>${t}</b><p>${d}</p></div>`).join('')}</div></div>
+
+  <div class="sec">${head('rocket','09','Resultado')}
+    <div class="result"><div class="metrics">${(c.metrics||[]).map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+    <div class="box q"><p>${c.result}</p></div></div></div>
+
+  <div class="nextprev">
+    <a href="#${prev.id}"><span class="ibtn light">${ic('a-l')}</span><div><small>Anterior</small><b>${prev.title}</b></div></a>
+    <a href="#${next.id}"><div><small>Próximo</small><b>${next.title}</b></div><span class="ibtn">${ic('a-r')}</span></a>
+  </div>`;
+  fixFit();
+  mountShots(document.getElementById('shots'),c.shots);
+  scrollTo(0,0);
+  if(window.Motion)Motion.scan();
+}
+// ampliar fotos do processo
+const lb=document.getElementById('lb');
+function openLb(src,cap){lb.querySelector('img').src=src;lb.querySelector('figcaption').textContent=cap;lb.hidden=false;requestAnimationFrame(()=>lb.classList.add('on'));lb.querySelector('.lbx').focus()}
+function closeLb(){lb.classList.remove('on');setTimeout(()=>lb.hidden=true,250)}
+document.addEventListener('click',e=>{const b=e.target.closest('.pth');if(b){openLb(b.dataset.src,b.dataset.cap);return}if(e.target===lb||e.target.closest('.lbx'))closeLb()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLb()});
+addEventListener('hashchange',render); render();
+</script>
+<script src="js/motion.js?v=6"></script>
+<script src="js/a11y.js?v=7"></script>
+</body>
+</html>
