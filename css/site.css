@@ -761,8 +761,9 @@ html.hc .ev .yr{opacity:1}
 @keyframes mArrive{0%{opacity:.35;translate:0 14px}100%{opacity:1;translate:0 0}}
 .marrive{animation:mArrive .7s cubic-bezier(.2,.8,.2,1) both}
 .code .n{color:#86efac}
-.code{width:300px}
-@media (max-width:600px){.code{width:250px}}
+.code{width:252px;font-size:11px;line-height:1.55;padding:12px 16px;left:-120px;bottom:-24px}
+@media (min-width:961px) and (max-width:1180px){.code{left:-12px;bottom:-130px}.photo{margin-bottom:130px}}
+@media (max-width:960px){.code{position:relative;left:auto;bottom:auto;margin:16px auto 0;width:100%;max-width:300px;font-size:11.5px}}
 
 /* rodapé com os links do menu, no mesmo poço clay dos filtros */
 footer{align-items:center;gap:18px;flex-wrap:wrap}
