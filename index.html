@@ -3,10 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <title>Samuel de Sá · Portfólio UX/UI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=14">
+<link rel="stylesheet" href="css/site.css?v=15">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -181,6 +184,13 @@ document.getElementById('caseGrid').innerHTML = CASES.map(c=>`
     <div class="foot"><div class="tags">${c.tags.map(t=>`<span>${t}</span>`).join('')}</div><span class="ibtn"><svg class="ar"><use href="#a-r"/></svg></span></div>
   </a>`).join('');
 fixFit();
+// destaque deslizante dos filtros
+const tabsEl=document.getElementById('tabs'),pill=document.createElement('span');pill.className='tabs-pill';pill.setAttribute('aria-hidden','true');
+tabsEl.prepend(pill);tabsEl.classList.add('has-pill');
+function movePill(){const b=tabsEl.querySelector('button.on');if(!b)return;pill.style.width=b.offsetWidth+'px';pill.style.height=b.offsetHeight+'px';pill.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`}
+pill.style.transition='none';movePill();requestAnimationFrame(()=>requestAnimationFrame(()=>pill.style.transition=''));
+addEventListener('resize',movePill);document.fonts&&document.fonts.ready.then(movePill);
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(movePill)));
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.case-card').forEach(c=>c.classList.toggle('hide',b.dataset.f!=='all'&&!c.dataset.cat.includes(b.dataset.f)));
