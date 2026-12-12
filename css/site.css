@@ -723,3 +723,8 @@ html.hc #a11y .a11y-sw .t-sun,html.hc #a11y .a11y-sw[aria-checked="true"] .t-moo
 /* muitos detalhes num print: os botões quebram linha em vez de vazar */
 .steps{flex-wrap:wrap}.steps button{flex:none}.steps .prog{min-width:60px}
 .panel,.tip{max-width:100%;min-width:0}
+
+/* o atributo hidden precisa vencer o display:grid da ampliação, senão a camada invisível cobre a página */
+.lb[hidden]{display:none!important}
+.lb:not(.on){pointer-events:none}
+.lb.on{pointer-events:auto}
