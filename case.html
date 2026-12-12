@@ -6,7 +6,7 @@
 <title>Case · Samuel de Sá</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=13">
+<link rel="stylesheet" href="css/site.css?v=14">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -26,7 +26,7 @@
   <div class="lb" id="lb" hidden><figure><img alt=""><figcaption></figcaption></figure><button class="ibtn light lbx" aria-label="Fechar"><svg class="ar"><use href="#i-x"/></svg></button></div>
   <footer><span>© 2026 Samuel Chaves de Sá</span><span>São Luís · Maranhão</span></footer>
 </div>
-<script src="js/cases.js?v=6"></script>
+<script src="js/cases.js?v=7"></script>
 <script src="js/shots.js?v=5"></script>
 <script>
 const ic=n=>`<svg class="ar"><use href="#${n}"/></svg>`;
@@ -57,14 +57,14 @@ function render(){
     <div class="box"><small>Problema</small><p>${prob}</p>${ask.map(p=>`<p>${p}</p>`).join('')}</div></div></div>
 
   <div class="sec">${head('busts_in_silhouette','03','Usuários')}
-    <div class="ucards">${c.users.map(([t,d])=>`<div class="box"><div class="av"><img src="${I('busts_in_silhouette')}" alt=""></div><div><b>${t}</b><p>${d}</p></div></div>`).join('')}</div></div>
+    <div class="ucards">${c.users.map(([t,d],k)=>`<div class="box"><div class="av"><img src="${I((c.userIcons||[])[k]||'busts_in_silhouette')}" alt=""></div><div><b>${t}</b><p>${d}</p></div></div>`).join('')}</div></div>
 
   <div class="sec">${head('magnifying_glass_tilted_left','04 · 05','Pesquisa e descobertas')}
     <div class="duo"><div class="box"><small>O que foi feito</small>${list(c.study)}</div>
     <div class="box"><small>O que se aprendeu</small>${list(c.research)}</div></div></div>
 
   <div class="sec">${head('hammer_and_wrench','06','Processo')}
-    <div class="box proc-box"><ol class="ptrack" style="--n:${c.process.length}">${c.process.map(([t,d,im],k)=>`<li><span class="pn">${String(k+1).padStart(2,'0')}</span><b>${t}</b><p>${d}</p>${im?`<button class="pth" data-src="${im}" data-cap="${t}" aria-label="Ampliar imagem: ${t}"><img src="${im}" alt="${t}"><span class="zm">${ic('i-zoom')}</span></button>`:''}</li>`).join('')}</ol></div></div>
+    <div class="box proc-box"><ol class="ptrack" style="--n:${c.process.length}">${c.process.map(([t,d,im],k)=>`<li><span class="pn">${String(k+1).padStart(2,'0')}</span><b>${t}</b><p>${d}</p>${im?`<div class="pth"><img src="${im}" alt="${t}"><button class="zm" type="button" data-src="${im}" data-cap="${t}" aria-label="Ampliar imagem: ${t}" title="Ampliar imagem">${ic('i-zoom')}</button></div>`:''}</li>`).join('')}</ol></div></div>
 
   <div class="sec">${head('sparkles','07','Solução')}<div id="shots"></div></div>
 
@@ -88,7 +88,7 @@ function render(){
 const lb=document.getElementById('lb');
 function openLb(src,cap){lb.querySelector('img').src=src;lb.querySelector('figcaption').textContent=cap;lb.hidden=false;requestAnimationFrame(()=>lb.classList.add('on'));lb.querySelector('.lbx').focus()}
 function closeLb(){lb.classList.remove('on');setTimeout(()=>lb.hidden=true,250)}
-document.addEventListener('click',e=>{const b=e.target.closest('.pth');if(b){openLb(b.dataset.src,b.dataset.cap);return}if(e.target===lb||e.target.closest('.lbx'))closeLb()});
+document.addEventListener('click',e=>{const b=e.target.closest('.pth .zm');if(b){openLb(b.dataset.src,b.dataset.cap);return}if(e.target===lb||e.target.closest('.lbx'))closeLb()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLb()});
 addEventListener('hashchange',render); render();
 </script>

@@ -193,6 +193,9 @@ Object.assign(EXTRA,{
 });
 CASES.forEach(c=>Object.assign(c,EXTRA[c.id]||{}));
 CASES.forEach((c,i)=>c.n=String(i+1).padStart(2,'0'));
+// um ícone diferente para cada usuário (Fluent 3D)
+const USER_ICONS={"conecta-artesaos":["luggage","basket"],"conecta-artesao":["woman_artist","shopping_bags"],greenhealth:["alarm_clock","seedling"],aomeuredor:["admission_tickets","identification_card"],chaveiros:["convenience_store","thinking_face"],filamento:["gear","glasses"],creality:["laptop"],apriltag:["robot"]};
+CASES.forEach(c=>c.userIcons=USER_ICONS[c.id]);
 // "research" passa a ser a lista de descobertas
 CASES.find(c=>c.id==='greenhealth').research.shift();
 // links sem seta de texto

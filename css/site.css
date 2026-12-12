@@ -516,16 +516,14 @@ a.ev:hover{transform:translateY(-4px)}
 .ev .evgo .ar{width:15px;height:15px}
 .links{display:flex;gap:22px;flex-wrap:wrap}
 .case-card:hover .ibtn{transform:none}
-/* processo: foto amplia ao passar o mouse e abre grande ao clicar */
-.pth{border:0;cursor:zoom-in;position:relative;width:100%;font:inherit;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;transform-origin:50% 100%}
-.pth .zm{position:absolute;right:8px;bottom:8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--surf);box-shadow:var(--clay-sm);color:var(--acc)}
-.pth .zm .ar{width:15px;height:15px}
-@media (hover:hover){
-  .pth:hover{transform:scale(2.2);z-index:30;background:var(--surf);box-shadow:0 30px 60px -10px rgba(24,24,27,.4)}
-  .ptrack li:first-child .pth:hover{transform-origin:0 100%}
-  .ptrack li:last-child .pth:hover{transform-origin:100% 100%}
-  .pth:hover .zm{opacity:0}
-}
+/* processo: a foto fica parada; só o botão de lupa abre a ampliação */
+.pth{position:relative;width:100%}
+.pth .zm{position:absolute;right:8px;bottom:8px;width:48px;height:48px;border:0;border-radius:50%;cursor:zoom-in;display:grid;place-items:center;
+  color:#fff;background:linear-gradient(180deg,#3B82F6,#2563EB);box-shadow:0 8px 16px -6px rgba(37,99,235,.7),inset 0 1px 1px rgba(255,255,255,.45);transition:transform .2s}
+.pth .zm:hover{transform:scale(1.08)}
+.pth .zm:active{transform:scale(.95)}
+.pth .zm .ar{width:24px;height:24px}
+html.hc .pth .zm{background:var(--acc);color:var(--bg);box-shadow:none}
 .lb{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:4vh 4vw;background:rgba(24,24,27,.6);backdrop-filter:blur(8px);opacity:0;transition:opacity .25s}
 .lb.on{opacity:1}
 .lb figure{max-width:min(1100px,92vw);max-height:88vh;display:flex;flex-direction:column;gap:12px;align-items:center;transform:scale(.96);transition:transform .25s}
