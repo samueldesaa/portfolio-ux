@@ -1,12 +1,12 @@
 // Conteúdo dos 6 cases. Os itens "pending" precisam de confirmação do Samuel.
 const CASES = [
 {
-  id:"greenhealth", cat:"iot", n:"01", title:"GreenHealth", sub:"Monitoramento inteligente de plantas",
+  id:"greenhealth", cat:"iot", n:"01", title:"GreenHealth", sub:"Monitoramento de plantas com sensores e IA",
   cover:"img/DashboardWeb.png", tags:["Dashboard","IoT","IA"],
-  card:"Sensores, dashboard e central de IA que convertem leituras ambientais em orientações claras.",
-  lede:"Sistema de sensores, dashboard e central de IA que converte leituras ambientais em orientações claras para quem cuida de plantas em casa.",
+  card:"ESP32 com sensores em dois vasos, dashboard web e uma IA local que compara cada leitura com o perfil da espécie.",
+  lede:"Sistema de IoT que mede umidade do solo, luz, temperatura e umidade do ar de cada vaso e avisa quando a planta precisa de água ou de mais luz, de acordo com a espécie.",
   meta:[["Papel","UX/UI, front-end e hardware"],["Tipo","Projeto acadêmico individual"],["Ferramentas","HTML, CSS, JS, Chart.js, Python, ESP32"],["Links",'<a href="https://github.com/samueldesaa/GreenHealth-IOT-Samuel-Chaves" target="_blank">Repositório ↗</a>']],
-  problem:["O cuidado com plantas domésticas costuma ser manual e intuitivo. Espécies diferentes exigem quantidades distintas de água, luz, temperatura e umidade, e o usuário raramente sabe o momento certo de regar.","Pergunta norteadora: como usar IoT e perfis botânicos para apoiar um cuidado individualizado de cada espécie?"],
+  problem:["O cuidado com plantas domésticas costuma ser manual e intuitivo. Espécies diferentes exigem quantidades distintas de água, luz, temperatura e umidade, e o usuário raramente sabe o momento certo de regar.","Pergunta norteadora: como avisar a pessoa na hora certa, levando em conta o que cada espécie precisa?"],
   users:[["Pessoa com rotina intensa","Possui plantas, mas esquece a rega e percebe o problema apenas quando a planta já está debilitada."],["Iniciante no cultivo","Desconhece que uma samambaia e uma jiboia demandam cuidados diferentes."]],
   research:["Levantamento em artigos, extensões universitárias e guias de cultivo, consolidado em uma base com mais de 60 perfis botânicos.","Valores brutos dos sensores, como “LDR 2200”, não têm significado para o usuário: a interface precisa dizer “luminosidade baixa”.","Uma regra única de irrigação atende mal a espécies com necessidades opostas."],
   pending:"Houve entrevista ou teste com usuários? Se houve, descreva em duas linhas para incluir aqui.",
@@ -20,7 +20,7 @@ const CASES = [
   card:"MVP que organiza a chegada, a permanência e a saída do público no Multicenter Sebrae.",
   lede:"MVP mobile que organiza a experiência do participante em eventos de grande porte, da reserva de acesso à saída, no Multicenter Sebrae, em São Luís.",
   meta:[["Tipo","TXM Challenge · equipe Team Two"],["Ferramentas","HTML, CSS, JavaScript"],["Links",'<a href="https://txm-challenge-team-two.vercel.app" target="_blank">Protótipo ↗</a>']],
-  problem:["Em eventos de grande porte, o participante enfrenta filas, atrasos, confusão no estacionamento e informações desencontradas. O complexo possui quatro entradas, e quem chega não sabe qual delas usar.","O problema não está em um único momento: começa antes da entrada e continua até a saída."],
+  problem:["Em eventos de grande porte, o participante enfrenta filas, atrasos, confusão no estacionamento e informações desencontradas. O complexo possui quatro entradas, e quem chega não sabe qual delas usar.","Os problemas aparecem antes de entrar (qual portão, onde estacionar), durante o evento e na saída, quando todo mundo vai embora ao mesmo tempo."],
   users:[["Participante","Precisa saber por onde entrar, onde estacionar e o que acontece em cada horário."],["Convidados, fornecedores e funcionários","Têm acessos e horários diferentes e não deveriam disputar a mesma fila."]],
   research:["Mapeamento da jornada em três momentos: pré-evento, durante o evento e pós-evento.","Os fluxos precisam ser separados por perfil e por meio de transporte, como aplicativo, carro próprio, moto, van ou carga.","No pós-evento, a maior dor é a saída simultânea de todo o público."],
   pending:"Qual foi o seu papel na equipe? Houve conversa com participantes ou com a organização do Multicenter?",
@@ -151,7 +151,7 @@ CASES.unshift(
   card:"Plataforma mobile que aproxima artesãos maranhenses de quem procura peças feitas à mão, com protótipo navegável no Figma.",
   lede:"Plataforma digital responsiva, pensada primeiro para o celular, que reúne peças, artesãos e feiras do Maranhão em um só lugar. O desafio transformou a pesquisa do Desafio 2 em interface navegável.",
   meta:[["Papel","Identidade visual, interfaces, protótipo no Figma e organização do grupo"],["Tipo","Desafio 3 · Trilha de UX Design · em grupo"],["Ferramentas","Figma"],["Links",'<a href="https://www.figma.com/proto/76xAq0NXN0ein8J6KaghAD/Conecta-artes%C3%A3os?node-id=104-3619&p=f&t=rzDHYGpypJGL23X3-0&scaling=min-zoom&content-scaling=fixed&page-id=50%3A148&starting-point-node-id=108%3A4711&show-proto-sidebar=1" target="_blank" rel="noopener">Protótipo navegável</a> · <a href="https://www.figma.com/design/76xAq0NXN0ein8J6KaghAD/Conecta-artes%C3%A3os?node-id=50-148&p=f" target="_blank" rel="noopener">Arquivo de design</a>']],
-  problem:["A ausência de um ambiente centralizado de informações dificulta o acesso ao artesanato e a conexão entre consumidores e artesãos maranhenses.","Pergunta norteadora: como permitir que qualquer pessoa descubra uma peça, veja o preço e fale direto com quem a fez, sem complicar a compra?"],
+  problem:["Não existe um lugar que reúna as peças, os preços, os artesãos e as feiras do Maranhão. Quem quer comprar artesanato local acaba dependendo das feiras, e nem sempre consegue ir.","Pergunta norteadora: como permitir que qualquer pessoa descubra uma peça, veja o preço e fale direto com quem a fez, sem complicar a compra?"],
   users:[["Moradores e turistas","Valorizam peças feitas à mão, mas não sabem onde encontrar os artesãos nem quando acontecem as feiras."],["Artesãos maranhenses","Precisam ser encontrados e divulgar o próprio trabalho sem depender de lojas virtuais complexas."]],
   research:["83,3% dos participantes relataram alguma dificuldade para comprar artesanato.","33,3% não conseguem consultar os preços com antecedência.","25% não sabem onde encontrar os artesãos, e outros 25% dependem das feiras sem conseguir frequentá-las."],
   decisions:[["Três atalhos na primeira tela","Artesãos, Peças e Feiras e Eventos respondem às três dores levantadas na pesquisa."],["Preço sempre visível","O valor aparece na galeria e no detalhe da peça, antes de qualquer contato."],["Compra direta pelo WhatsApp","O botão “Falar com artesão” leva à conversa, sem pagamento ou cadastro obrigatório nesta versão."],["Acessibilidade desde o protótipo","Letra maior e menor, modo escuro e alto contraste foram desenhados e testados nas telas principais."]],
@@ -164,12 +164,12 @@ CASES.unshift(
   card:"Pesquisa com artesãos independentes, persona e escopo de MVP para uma vitrine que conta a história de cada peça.",
   lede:"Estudo de UX sobre a dificuldade de artesãos independentes em serem encontrados: pesquisa, persona, problema, escopo de MVP e proposta de solução.",
   meta:[["Papel","Pesquisa, persona, escopo e proposta de solução"],["Tipo","Desafio 2 · Trilha de UX Design · em dupla com Nailson Rodrigues Cutrim"],["Ferramentas","Questionário online, entrevistas, apresentação"]],
-  problem:["Artesãos gastam tempo na divulgação e enfrentam barreiras técnicas para alcançar compradores, o que gera pouca visibilidade e vendas inconstantes.","Pergunta norteadora: como conectar quem cria a quem valoriza o feito à mão, sem exigir do artesão o trabalho de um produtor de conteúdo?"],
+  problem:["Artesãos gastam tempo na divulgação e enfrentam barreiras técnicas para alcançar compradores, o que gera pouca visibilidade e vendas inconstantes.","Pergunta norteadora: como ajudar o artesão a vender sem precisar virar produtor de conteúdo no Instagram?"],
   users:[["D. Márcia, ceramista, 52 anos","Passa oito horas por dia no ateliê e se sente perdida entre postagens, vídeos e ferramentas digitais."],["Consumidor consciente","Procura peças genuínas e quer conhecer a história de quem as produziu."]],
   research:["82% dos artesãos relatam dependência quase total do Instagram.","74% sentem competir com produtos industriais baratos.","Três barreiras recorrentes: alcance instável, marketplaces que não valorizam o feito à mão e frete individual caro."],
   decisions:[["Anunciar em três passos","Fotografar, contar por áudio como a peça foi feita e publicar com preço e categoria."],["História junto da peça","Selo e storytelling com processo, materiais e trajetória do artesão."],["Busca por proximidade","Filtro regional e feiras locais para reduzir o problema do frete."],["MVP enxuto","Ficam de fora anúncios pagos, leilões, emissão de nota e chat próprio."]],
   gallery:[],
-  result:"Proposta validada em apresentação, com escopo de MVP definido. Próximos passos: testar o protótipo com cinco artesãos da pesquisa e validar o catálogo com cooperativas locais."
+  result:"Proposta apresentada na trilha, com o escopo do MVP fechado. Ainda falta testar com artesãos: a ideia é começar por cinco dos que responderam à pesquisa e depois levar o catálogo a cooperativas locais."
 });
 Object.assign(EXTRA,{
 "conecta-artesaos":{
