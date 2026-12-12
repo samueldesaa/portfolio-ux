@@ -42,17 +42,17 @@ const CASES = [
   result:"Ferramenta publicada e em uso, com exportação em STL (única ou separada por cor) e OBJ."
 },
 {
-  id:"filamento", cat:"tool", n:"04", title:"Gerador de Filamento", sub:"Ferramenta paramétrica e acessível",
-  cover:"img/filamento.png", tags:["Ferramenta","Acessibilidade"],
-  card:"Gerador de trajetórias com prévia 2D e 3D, validação da mesa e recursos de acessibilidade.",
-  lede:"Ferramenta web livre para criar trajetórias de filamento, conferir o resultado em 2D e 3D e exportar um STL, com recursos de acessibilidade desde o início.",
+  id:"filamento", cat:"tool", n:"04", title:"Gerador de Filamento", sub:"Filamento no tamanho certo para misturar cores",
+  cover:"img/filamento.png", tags:["Impressão 3D","Ferramenta","Acessibilidade"],
+  card:"Calcula o trecho de filamento no tamanho certo da mesa para misturar cores, como vermelho e branco para chegar ao rosa.",
+  lede:"Ferramenta web livre para quem quer misturar filamentos e criar a própria cor, por exemplo vermelho e branco para chegar a um rosa. Ela calcula o tamanho correto do trecho de cada cor e aproveita ao máximo a mesa, para imprimir o máximo de filamento colorido em cada impressão.",
   meta:[["Papel","UX/UI e desenvolvimento"],["Tipo","Projeto pessoal"],["Ferramentas","JavaScript, Three.js"],["Links",'<a href="https://gerador-filamento.vercel.app" target="_blank">Aplicação ↗</a>']],
-  problem:["Gerar trajetórias de filamento exige cálculos de comprimento, folga e área útil da mesa. Sem uma prévia, o usuário só descobre que o caminho não cabe ao fatiar o arquivo."],
-  users:[["Makers e laboratórios","Querem testar formatos e materiais com rapidez."],["Pessoas com baixa visão","Precisam de contraste alto e de texto ampliável para operar a ferramenta."]],
-  research:["A validação deve acontecer enquanto o usuário ajusta os parâmetros, e não no final.","Unidades diferentes (metros, milímetros) geram confusão se não estiverem sempre visíveis."],
-  decisions:[["Acessibilidade no topo","Tema claro ou escuro, alto contraste e ajuste do tamanho do texto ficam sempre à vista."],["Unidade em cada campo","Cada campo exibe a sua unidade (m ou mm) dentro do próprio controle."],["Validação contínua","A ferramenta avisa quando o caminho não cabe na mesa e volta ao 2D quando um parâmetro muda."]],
+  problem:["Para chegar a uma cor que não existe à venda, como um rosa, o maker mistura filamentos de cores diferentes. Cada cor precisa ser impressa em um trecho com o comprimento certo, e sem cálculo sobra ou falta material.","Além disso, o caminho precisa caber na área útil da mesa. Sem uma prévia, o usuário só descobre o erro ao fatiar o arquivo, e cada impressão rende menos filamento do que poderia.","Pergunta norteadora: como calcular o tamanho correto de cada trecho e imprimir o máximo de filamento colorido por vez?"],
+  users:[["Makers que misturam cores","Querem tons próprios, como rosa a partir de vermelho e branco, sem desperdiçar filamento."],["Pessoas com baixa visão","Precisam de contraste alto e de texto ampliável para operar a ferramenta."]],
+  research:["O comprimento de cada trecho define quanto de cada cor entra na mistura, por isso o cálculo precisa ser preciso.","Cada formato de caminho aproveita a mesa de um jeito: escolher bem rende mais filamento por impressão.","A validação deve acontecer enquanto o usuário ajusta os parâmetros, e unidades diferentes (metros e milímetros) precisam ficar sempre visíveis."],
+  decisions:[["Máximo de filamento por impressão","Espiral redonda, quadrada e cobrinha: a prévia mostra qual formato cabe mais filamento na mesa antes de imprimir."],["Acessibilidade no topo","Tema claro ou escuro, alto contraste e ajuste do tamanho do texto ficam sempre à vista."],["Unidade em cada campo","Cada campo exibe a sua unidade (m ou mm) dentro do próprio controle."],["Validação contínua","A ferramenta avisa quando o caminho não cabe na mesa e volta ao 2D quando um parâmetro muda."]],
   gallery:[["img/filamento.png","Formatos, parâmetros e prévia 2D com as medidas da mesa"]],
-  result:"Ferramenta publicada, com três formatos (redonda, quadrada e cobrinha), suporte a mesas retangulares e exportação em STL."
+  result:"Ferramenta publicada, que calcula o trecho de filamento no tamanho certo para cada mesa, com três formatos de caminho, suporte a mesas retangulares e exportação em STL pronta para o fatiador."
 },
 {
   id:"creality", cat:"iot tool", n:"05", title:"Creality Monitor", sub:"Painel remoto das impressoras do laboratório",
@@ -114,14 +114,14 @@ chaveiros:{
   metrics:[["7","fontes"],["2","cores por peça"],["3","opções de exportação"]]},
 filamento:{
   cover:P+"fil_quadrada.webp",
-  context:"Ferramenta livre para makers e laboratórios que trabalham com impressão 3D e precisam testar trajetórias de filamento.",
-  study:["Cálculo de comprimento, folga entre voltas e área útil de mesas comuns, como 220 × 220 mm.","Revisão de boas práticas de acessibilidade: contraste, tamanho de texto e uso pelo teclado."],
-  process:[["Parâmetros","Mesa, borda, comprimento e folga, cada um com sua unidade."],["Prévia 2D","Caminho desenhado sobre a mesa, com as medidas.",P+"fil_quadrada.webp"],["Prévia 3D","Trajetória em 3D antes de exportar.",P+"fil_3d.webp"],["Acessibilidade","Tema claro, alto contraste e ajuste do texto.",P+"fil_contraste.webp"],["Exportação","STL pronto para o fatiador."]],
+  context:"Na impressão 3D, quem quer uma cor própria pode misturar filamentos, por exemplo vermelho e branco para chegar a um rosa. Para isso, imprime na própria mesa trechos de filamento de cada cor, e cada impressão precisa render o máximo de material.",
+  study:["Cálculo do comprimento de filamento que cabe em mesas comuns, como 220 × 220 mm e 300 × 200 mm, descontando folga entre voltas e margem da borda.","Comparação dos formatos de caminho para descobrir qual rende mais filamento em cada mesa.","Revisão de boas práticas de acessibilidade: contraste, tamanho de texto e uso pelo teclado."],
+  process:[["Cor desejada","Escolher as cores da mistura, como vermelho e branco para o rosa."],["Parâmetros","Mesa, borda, comprimento e folga, cada um com sua unidade."],["Prévia 2D","Caminho desenhado sobre a mesa, com as medidas.",P+"fil_quadrada.webp"],["Prévia 3D","Trajetória em 3D antes de exportar.",P+"fil_3d.webp"],["Acessibilidade","Tema claro, alto contraste e ajuste do texto.",P+"fil_contraste.webp"],["Exportação","STL pronto para o fatiador."]],
   shots:[
    {t:'Parâmetros e prévia 2D',url:'gerador-filamento.vercel.app',src:P+'fil_quadrada.webp',pins:[[21,28,'Formato com ícone','Redonda, quadrada ou cobrinha em botões visuais.'],[21,42,'Unidade dentro do campo','mm ou m ao lado do número, sem dúvida.'],[62,29,'Mesa desenhada','As medidas da mesa aparecem na própria prévia.'],[74,8,'Acessibilidade no topo','Tema, contraste e tamanho do texto a um clique.']]},
    {t:'Prévia 3D',url:'gerador-filamento.vercel.app',src:P+'fil_3d.webp',pins:[[65,64,'Trajetória em 3D','Confere o caminho antes de exportar.'],[21,97,'Volta fácil ao 2D','Um botão para ajustar e conferir de novo.']]},
    {t:'Tema claro e alto contraste',url:'gerador-filamento.vercel.app',src:P+'fil_contraste.webp',pins:[[68,5,'Um clique','Liga o tema claro e o alto contraste.'],[20,38,'Bordas reforçadas','Campos e textos mais marcados para baixa visão.']]}],
-  metrics:[["3","formatos de caminho"],["2","prévias: 2D e 3D"],["3","recursos de acessibilidade"]]},
+  metrics:[["3","formatos de caminho"],["1,75 mm","diâmetro do filamento"],["2","prévias: 2D e 3D"],["3","recursos de acessibilidade"]]},
 creality:{
   cover:P+"creality_painel.webp",
   context:"Laboratório MARAMAKER, com várias impressoras 3D Creality funcionando ao mesmo tempo e uma equipe que nem sempre está no local.",
@@ -194,7 +194,7 @@ Object.assign(EXTRA,{
 CASES.forEach(c=>Object.assign(c,EXTRA[c.id]||{}));
 CASES.forEach((c,i)=>c.n=String(i+1).padStart(2,'0'));
 // um ícone diferente para cada usuário (Fluent 3D)
-const USER_ICONS={"conecta-artesaos":["luggage","basket"],"conecta-artesao":["woman_artist","shopping_bags"],greenhealth:["alarm_clock","seedling"],aomeuredor:["admission_tickets","identification_card"],chaveiros:["convenience_store","thinking_face"],filamento:["gear","glasses"],creality:["laptop"],apriltag:["robot"]};
+const USER_ICONS={"conecta-artesaos":["luggage","basket"],"conecta-artesao":["woman_artist","shopping_bags"],greenhealth:["alarm_clock","seedling"],aomeuredor:["admission_tickets","identification_card"],chaveiros:["convenience_store","thinking_face"],filamento:["artist_palette","glasses"],creality:["laptop"],apriltag:["robot"]};
 CASES.forEach(c=>c.userIcons=USER_ICONS[c.id]);
 // "research" passa a ser a lista de descobertas
 CASES.find(c=>c.id==='greenhealth').research.shift();
