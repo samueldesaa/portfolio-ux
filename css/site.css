@@ -763,3 +763,17 @@ html.hc .ev .yr{opacity:1}
 .code .n{color:#86efac}
 .code{width:300px}
 @media (max-width:600px){.code{width:250px}}
+
+/* rodapé com os links do menu, no mesmo poço clay dos filtros */
+footer{align-items:center;gap:18px;flex-wrap:wrap}
+.fnav{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:6px;border-radius:999px;box-shadow:var(--inset)}
+.fnav a{font:600 13px var(--fb);color:var(--muted);padding:9px 16px;border-radius:999px;
+  transition:color .25s,background .25s,box-shadow .25s,translate .25s}
+.fnav a:hover,.fnav a:focus-visible{color:var(--ink);background:var(--surf,#F4F4F3);translate:0 -1px;
+  box-shadow:0 6px 14px -6px rgba(24,24,27,.25),inset 0 1px 1px #fff}
+html.theme-dark .fnav a:hover,html.theme-dark .fnav a:focus-visible{background:rgba(255,255,255,.08);box-shadow:0 6px 14px -6px rgba(0,0,0,.6),inset 0 1px 1px rgba(255,255,255,.1)}
+html.hc .fnav{box-shadow:0 0 0 2px var(--ink)}
+html.hc .fnav a{color:var(--ink);text-decoration:underline}
+@media (max-width:760px){footer{flex-direction:column;text-align:center}.fnav{border-radius:22px}}
+footer{padding-bottom:110px}
+@media (max-width:760px){footer{padding-bottom:120px}.fnav a{padding:9px 12px}}
