@@ -50,6 +50,6 @@ Depois, abra `http://localhost:8000`.
 
 ## Contato
 
-- LinkedIn: [samueldesaa](https://www.linkedin.com/in/samueldesaa)
+- LinkedIn: [Samuel Chaves de Sá](https://www.linkedin.com/in/samuel-chaves-de-s%C3%A1-6805b91bb/)
 - GitHub: [samueldesaa](https://github.com/samueldesaa)
 - Instagram: [@samueldesaa](https://www.instagram.com/samueldesaa/)
